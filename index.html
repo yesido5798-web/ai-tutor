@@ -2,1464 +2,733 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI 生活口語私人家教 | 天天朗朗上口</title>
-  <!-- 載入 Tailwind CSS -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>AI 英文生活口語私人家教｜給不敢開口的你</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 載入 Google Fonts: Noto Sans TC 與 JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans TC"', 'system-ui', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace'],
-          },
-          colors: {
-            brand: {
-              50: '#f0fdfa',
-              100: '#ccfbf1',
-              200: '#99f6e4',
-              500: '#14b8a6',
-              600: '#0d9488',
-              700: '#0f766e',
-            },
-            warm: {
-              50: '#fffbeb',
-              100: '#fef3c7',
-              200: '#fde68a',
-              500: '#f59e0b',
-              600: '#d97706',
-              700: '#b45309',
-            }
-          }
-        },
-      },
-    };
-  </script>
   <style>
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
-    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-
-    @keyframes fadeSlideUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #f0fdfa 0%, #fffbeb 100%);
     }
-    .animate-fade-up { animation: fadeSlideUp 0.28s ease-out forwards; }
-
-    @keyframes pulseGlow {
-      0% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.35); }
-      70% { box-shadow: 0 0 0 6px rgba(20, 184, 166, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(20, 184, 166, 0); }
-    }
-    .speaking-pulse { animation: pulseGlow 1.2s infinite; }
-
-    @keyframes flashBg {
-      0% { background-color: rgba(20, 184, 166, 0.22); }
-      100% { background-color: transparent; }
-    }
-    .json-flash { animation: flashBg 0.8s ease-out; }
+    .phase-active { background: #0f766e; color: #fff; box-shadow: 0 4px 12px rgba(15,118,110,.25); }
+    .phase-done { background: #ccfbf1; color: #0f766e; }
+    .phase-pending { background: #f1f5f9; color: #94a3b8; }
+    pre.json-box { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .fade-in { animation: fadeIn .28s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .spin { animation: spin 1s linear infinite; }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   </style>
 </head>
-<body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+<body class="min-h-screen text-slate-800 pb-12">
 
   <!-- 頂部導覽列 -->
-  <header class="bg-white/95 backdrop-blur border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
-      <!-- 左側品牌標題 -->
-      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white flex items-center justify-center shadow-sm shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
-          </svg>
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur border-b border-teal-100">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center text-lg font-bold shadow-sm">
+          EN
         </div>
-        <div class="min-w-0">
-          <h1 class="text-sm sm:text-lg font-bold text-slate-900 truncate leading-tight">
-            AI 生活口語私人家教
-          </h1>
-          <p class="text-[11px] sm:text-xs text-slate-500 truncate">
-            專為不敢開口設計 · 把死板教材變天天朗朗上口
-          </p>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">AI 英文生活口語私人家教</h1>
+          <p class="text-xs text-slate-500">中文零壓力引導 × 道地美式英文金句 × en-US 語音朗讀</p>
         </div>
       </div>
 
-      <!-- 右側工具列：熟練度、API 狀態與設定、手機版監控抽屜按鈕、重置 -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <!-- 熟練度進度條（桌面版顯示） -->
-        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-teal-50/70 border border-teal-100">
-          <span class="text-[11px] font-semibold text-teal-800">總熟練度</span>
-          <div class="w-16 h-2 bg-teal-200/70 rounded-full overflow-hidden">
-            <div id="header-mastery-bar" class="h-full bg-teal-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- 熟練度 -->
+        <div class="hidden sm:flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-full">
+          <span class="text-xs text-slate-600">總熟練度</span>
+          <div class="w-20 h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="masteryBar" class="h-full bg-teal-600 transition-all duration-500" style="width:0%"></div>
           </div>
-          <span id="header-mastery-text" class="text-[11px] font-mono font-bold text-teal-700">0%</span>
+          <span id="masteryText" class="text-xs font-bold text-teal-700">0%</span>
         </div>
 
-        <!-- API 狀態與設定按鈕 -->
-        <button
-          id="btn-api-settings"
-          type="button"
-          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-medium bg-white border border-slate-200 hover:border-teal-300 hover:bg-teal-50/40 text-slate-700 transition-colors cursor-pointer"
-          title="設定 Gemini API Key 或檢視連線狀態"
-        >
-          <span id="api-status-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
-          <span class="hidden sm:inline" id="api-status-label">Gemini 就緒</span>
-          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
+        <!-- Gemini 金鑰設定按鈕 -->
+        <button id="apiKeyBtn" onclick="openApiModal()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition">
+          <span id="apiDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+          <span id="apiBtnText">設定 Gemini Key</span>
         </button>
 
-        <!-- 手機版開啟狀態監控抽屜 -->
-        <button
-          id="btn-open-drawer"
-          type="button"
-          class="lg:hidden inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium bg-slate-800 text-white hover:bg-slate-900 transition-colors cursor-pointer"
-        >
-          <span class="font-mono">{}</span>
-          <span class="hidden sm:inline">監控</span>
-        </button>
-
-        <!-- 重置按鈕 -->
-        <button
-          id="btn-reset"
-          type="button"
-          class="inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition-colors cursor-pointer"
-          title="重新開始整個 5 階段流程"
-        >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          <span class="hidden sm:inline">重置</span>
+        <!-- 重置 -->
+        <button onclick="resetApp()" class="px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+          ↻ 重置
         </button>
       </div>
     </div>
 
-    <!-- 5 階段進度條 -->
-    <div class="bg-slate-50/90 border-t border-slate-100">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto">
-        <nav aria-label="教學狀態機進度" class="flex items-center justify-between min-w-[560px] gap-2" id="step-indicator"></nav>
+    <!-- 5 階段狀態機進度條 -->
+    <div class="max-w-6xl mx-auto px-4 pb-2.5 overflow-x-auto">
+      <div class="flex items-center gap-2 min-w-max">
+        <div id="step-DIAGNOSE" class="px-3 py-1 rounded-full text-xs font-semibold phase-active transition">1. 開口診斷</div>
+        <span class="text-slate-300 text-xs">→</span>
+        <div id="step-CURRICULUM" class="px-3 py-1 rounded-full text-xs font-semibold phase-pending transition">2. 微課綱</div>
+        <span class="text-slate-300 text-xs">→</span>
+        <div id="step-TEACH" class="px-3 py-1 rounded-full text-xs font-semibold phase-pending transition">3. 英文口語引導</div>
+        <span class="text-slate-300 text-xs">→</span>
+        <div id="step-QUIZ" class="px-3 py-1 rounded-full text-xs font-semibold phase-pending transition">4. 情境驗收</div>
+        <span class="text-slate-300 text-xs">→</span>
+        <div id="step-UPDATE" class="px-3 py-1 rounded-full text-xs font-semibold phase-pending transition">5. 英文金句口袋卡</div>
       </div>
     </div>
   </header>
 
-  <!-- API Key 設定彈窗 (預設隱藏) -->
-  <div id="api-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-5 sm:p-6 animate-fade-up">
-      <div class="flex items-start justify-between gap-3 mb-3">
-        <div>
-          <h3 class="text-base font-bold text-slate-900">Gemini API 連線設定</h3>
-          <p class="text-xs text-slate-500 mt-0.5">
-            預設直接使用環境內建 Gemini API；若你在外部瀏覽器開啟，也可自行填入 Key。
-          </p>
+  <!-- 主內容區 -->
+  <main class="max-w-6xl mx-auto px-4 pt-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
+    <!-- 左側互動教學區 -->
+    <section class="lg:col-span-7">
+      <div id="stageCard" class="bg-white rounded-2xl shadow-sm border border-teal-100 p-5 sm:p-6 min-h-[460px] flex flex-col justify-between">
+        <!-- 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- 右側 JSON 狀態監控面板 -->
+    <aside class="lg:col-span-5 space-y-4">
+      <div class="bg-slate-900 text-slate-100 rounded-2xl p-4 shadow-sm border border-slate-800">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-teal-400"></span>
+            <h2 class="text-xs font-bold tracking-wider uppercase text-teal-300">CourseState.json (狀態機)</h2>
+          </div>
+          <span id="phaseBadge" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-amber-300 font-mono">DIAGNOSE</span>
         </div>
-        <button id="btn-close-api-modal" type="button" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">
-          ✕
-        </button>
+        <pre id="stateJsonView" class="json-box text-[11px] leading-relaxed text-emerald-200 overflow-x-auto max-h-64"></pre>
       </div>
 
-      <div class="space-y-3">
-        <div>
-          <label for="input-api-key" class="block text-xs font-semibold text-slate-700 mb-1">
-            Gemini API Key（選填，僅暫存於本次瀏覽器記憶體）
-          </label>
-          <input
-            id="input-api-key"
-            type="password"
-            placeholder="留空即使用環境內建 API"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-500"
-          />
-        </div>
-        <div class="p-3 rounded-xl bg-teal-50/70 border border-teal-100 text-xs text-teal-800 leading-relaxed">
-          使用模型：<code class="font-mono font-semibold">gemini-3-flash-preview</code><br />
-          模式：強制 JSON Structured Output，確保狀態機不會因為 AI 換句話說而中斷。
-        </div>
-      </div>
-
-      <div class="mt-5 flex justify-end gap-2">
-        <button id="btn-clear-api-key" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 cursor-pointer">
-          清除並用內建
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <button onclick="toggleOutputBox()" class="w-full flex items-center justify-between text-left">
+          <span class="text-xs font-bold text-slate-700">{} 最新 Gemini Structured Output</span>
+          <span id="outputToggleLabel" class="text-xs text-slate-400">收合 ▲</span>
         </button>
-        <button id="btn-save-api-key" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-teal-600 hover:bg-teal-700 cursor-pointer">
-          儲存設定
-        </button>
+        <pre id="outputJsonView" class="json-box mt-2 bg-slate-50 rounded-xl p-3 text-[11px] leading-relaxed text-slate-700 overflow-x-auto max-h-64 border border-slate-100"></pre>
       </div>
-    </div>
-  </div>
-
-  <!-- 主體雙欄佈局 -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-
-      <!-- 左欄：主學習互動區 (7/12) -->
-      <section class="lg:col-span-7 flex flex-col gap-4">
-        <div id="main-stage-card" class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-5 sm:p-6 transition-all relative">
-          <!-- 由 JS 動態渲染 -->
-        </div>
-      </section>
-
-      <!-- 右欄：桌面版開發者透明監控面板 (5/12) -->
-      <aside class="hidden lg:flex lg:col-span-5 flex-col gap-4 lg:sticky lg:top-[132px]" aria-label="狀態機監控面板">
-        <div id="monitor-desktop-slot"></div>
-      </aside>
-
-    </div>
+    </aside>
   </main>
 
-  <!-- 手機版監控抽屜 (Drawer) -->
-  <div id="mobile-drawer" class="fixed inset-0 z-40 hidden lg:hidden">
-    <div id="drawer-backdrop" class="absolute inset-0 bg-slate-900/40 backdrop-blur-xs"></div>
-    <div class="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-slate-50 shadow-2xl p-4 overflow-y-auto flex flex-col gap-3 animate-fade-up">
-      <div class="flex items-center justify-between pb-2 border-b border-slate-200">
-        <span class="text-sm font-bold text-slate-800">開發者透明監控面板</span>
-        <button id="btn-close-drawer" type="button" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 text-xs font-semibold cursor-pointer">關閉</button>
+  <!-- API Key 設定彈窗 -->
+  <div id="apiModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-100 fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-base font-bold text-slate-900">設定 Gemini API 金鑰</h3>
+        <button onclick="closeApiModal()" class="text-slate-400 hover:text-slate-600 text-lg">✕</button>
       </div>
-      <div id="monitor-mobile-slot" class="flex flex-col gap-3"></div>
+      <p class="text-xs text-slate-600 leading-relaxed mb-3">
+        金鑰只會儲存在<strong>你目前這台裝置的瀏覽器（localStorage）</strong>中，不會上傳到任何伺服器或寫進 GitHub。
+        可到 <a href="https://aistudio.google.com/api-keys" target="_blank" class="text-teal-700 underline font-medium">Google AI Studio</a> 免費申請。
+      </p>
+      <input id="apiKeyInput" type="password" placeholder="請貼上 AIza... 開頭的金鑰"
+        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 mb-3" />
+      <p id="apiSavedHint" class="text-xs text-teal-700 font-medium mb-3 hidden">✓ 已記憶於瀏覽器，下次開啟免重填</p>
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="clearApiKey()" class="px-3 py-2 rounded-xl text-xs font-medium text-rose-600 hover:bg-rose-50 transition">清除記憶</button>
+        <div class="flex gap-2">
+          <button onclick="closeApiModal()" class="px-4 py-2 rounded-xl text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition">取消</button>
+          <button onclick="saveApiKey()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-teal-700 text-white hover:bg-teal-800 transition">儲存並啟用</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- 輕量提示 Toast (取代 alert) -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
-    <div class="bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-2xl shadow-lg flex items-center gap-2">
-      <span id="toast-text">已更新</span>
-    </div>
-  </div>
+  <!-- 錯誤提示 Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-xl w-[92%] bg-slate-900 text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-lg"></div>
 
   <script>
-    // =========================================================================
-    // 1. 全域常數、場景預設與初始狀態
-    // =========================================================================
-    const PHASES = [
-      { id: 'DIAGNOSE', label: '開口診斷', en: 'DIAGNOSE', agent: '心理引導員 (Diagnostician)', icon: '🌱' },
-      { id: 'CURRICULUM', label: '微課綱', en: 'CURRICULUM', agent: '課綱規劃師 (Planner)', icon: '🗺️' },
-      { id: 'TEACH', label: '口語引導', en: 'TEACH', agent: '生活口語家教 (Tutor)', icon: '🗣️' },
-      { id: 'QUIZ', label: '情境驗收', en: 'QUIZ', agent: '溫柔閱卷官 (Examiner)', icon: '📝' },
-      { id: 'UPDATE', label: '金句口袋卡', en: 'UPDATE', agent: '狀態機引擎 (Engine)', icon: '✨' },
-    ];
+    const STORAGE_KEY = 'gemini_api_key_tutor';
+    const MODEL_NAME = 'gemini-2.5-flash';
 
-    const PRESET_SCENARIOS = [
-      { id: 'convenience', label: '☕ 超商咖啡點餐', value: '在超商自然點咖啡、客製化甜度冰塊與詢問集點' },
-      { id: 'workplace', label: '💼 職場閒聊破冰', value: '跟同事在茶水間輕鬆閒聊破冰、不尷尬接話' },
-      { id: 'ask_ai', label: '🤖 跟 AI 輕鬆問問題', value: '不用死板指令，像跟聰明朋友聊天一樣問 AI 問題' },
-      { id: 'hotel', label: '🏨 出國飯店入住', value: '出國旅遊在飯店櫃台輕鬆辦理入住與詢問早餐時間' },
-      { id: 'restaurant', label: '🍜 餐廳改餐點', value: '在餐廳禮貌自然地要求去冰、不加香菜或改外帶' },
+    // 預設狀態
+    const defaultState = () => ({
+      course_id: 'daily-english-v1',
+      target_language: 'en-US',
+      scenario: '在國外咖啡廳輕鬆點餐並請店員少冰',
+      learner_profile: {
+        anxiety_reason: '怕文法錯、講出來很丟臉',
+        current_level: 'beginner',
+        preferred_style: '美式生活口語、超短句、附中文白話解釋',
+        weak_spots: [],
+        consecutive_wrong: 0
+      },
+      state_machine: {
+        phase: 'DIAGNOSE',
+        current_unit_id: null,
+        turn_count_in_unit: 0,
+        max_turns_before_quiz: 3
+      },
+      curriculum_dag: [],
+      pocket_cards: []
+    });
+
+    let courseState = defaultState();
+    let lastOutput = { status: 'ready', model: MODEL_NAME, note: '請選擇想練習的英文生活場景並開始生成微課綱。' };
+    let currentLesson = null;
+    let currentQuiz = null;
+    let isLoading = false;
+    let outputExpanded = true;
+
+    const SCENARIO_PRESETS = [
+      { label: '☕ 咖啡廳點餐', text: '在美國咖啡廳輕鬆點餐並客製化少冰、換燕麥奶' },
+      { label: '🏨 飯店入住', text: '出國飯店櫃檯 Check-in、問早餐時間與 Wi-Fi 密碼' },
+      { label: '🍽️ 餐廳改餐點', text: '在餐廳很有禮貌地說不要香菜、加點水與買單' },
+      { label: '🛍️ 逛街問尺寸', text: '在國外服飾店問有沒有大一號、能否試穿' }
     ];
 
     const ANXIETY_OPTIONS = [
-      { id: 'grammar', icon: '😰', title: '怕文法錯、講出來很丟臉', desc: '其實母語者每天都在省略文法，先求順口再求完美。' },
-      { id: 'blank', icon: '😶', title: '一開口就腦袋一片空白', desc: '我們一次只記 1 句超短「萬用起手式」，絕不塞長篇。' },
-      { id: 'continue', icon: '🫣', title: '不知道對方講完怎麼接話', desc: '教你 2 秒就能自然回嘴的「生活接話墊腳石」。' },
-      { id: 'textbook', icon: '🤖', title: '覺得課本句子太死板像背書', desc: '全部幫你翻譯成台灣人真正會講的口語節奏。' },
+      { title: '怕文法錯、講出來很丟臉', desc: '美國人日常也常省略文法，先順口再說。' },
+      { title: '一開口就腦袋一片空白', desc: '一次只記 1 句超短「萬用起手式」，絕不塞長篇。' },
+      { title: '不知道對方講完怎麼接話', desc: '教你 2 秒就能自然回嘴的美式接話墊腳石。' },
+      { title: '覺得課本英文太死板像背書', desc: '全部翻譯成美國人真正會講的自然口語節奏。' }
     ];
 
-    let customApiKey = ''; // 選填，預設留空以使用環境內建 API
-    let isLoading = false;
-    let loadingMessage = 'AI 正在為你量身準備...';
-    let isLlmPanelOpen = true;
+    // 初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      updateApiButtonUI();
+      renderAll();
+    });
 
-    function createInitialState() {
-      return {
-        course_id: 'daily-speaking-v1',
-        scenario: PRESET_SCENARIOS[0].value,
-        learner_profile: {
-          anxiety_reason: '',
-          current_level: 'beginner',
-          preferred_style: '生活化、超短句、零壓力',
-          weak_spots: [],
-          consecutive_wrong: 0,
-        },
-        state_machine: {
-          phase: 'DIAGNOSE',
-          current_unit_id: null,
-          turn_count_in_unit: 0,
-          max_turns_before_quiz: 4,
-          next_action: 'select_scenario_and_anxiety',
-        },
-        curriculum_dag: [],
-        pocket_phrases: [], // 收集本單元學到的朗讀金句
-      };
+    // API 金鑰管理
+    function getApiKey() {
+      return (localStorage.getItem(STORAGE_KEY) || '').trim();
     }
-
-    let courseState = createInitialState();
-    let latestLlmOutput = {
-      status: 'ready',
-      model: 'gemini-3-flash-preview',
-      note: '請在左側點選想練習的生活場景與不敢開口的原因，即會呼叫真實 Gemini API。',
-    };
-    let teachHistory = []; // 記錄 { role: 'tutor'|'user', card?: {...}, text?: string }
-    let currentQuiz = null; // 儲存 Gemini 生成的單題情境題
-    let lastQuizEvaluation = null; // 儲存批改結果
-    let selectedScenarioInput = PRESET_SCENARIOS[0].value;
-    let selectedAnxietyId = ANXIETY_OPTIONS[0].id;
-
-    // =========================================================================
-    // 2. Gemini API 呼叫封裝（強制 JSON Structured Output + 指數退避重試）
-    // =========================================================================
-    async function callGeminiStructured({ systemInstruction, userPrompt, responseSchema }) {
-      const apiKey = customApiKey.trim(); // 留空時由 Canvas 環境自動注入
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
-
-      const payload = {
-        contents: [{ parts: [{ text: userPrompt }] }],
-        systemInstruction: { parts: [{ text: systemInstruction }] },
-        generationConfig: {
-          responseMimeType: 'application/json',
-          responseSchema: responseSchema,
-          temperature: 0.7,
-        },
-      };
-
-      const maxRetries = 3;
-      let delay = 1000;
-
-      for (let attempt = 0; attempt <= maxRetries; attempt++) {
-        try {
-          const response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-          });
-
-          if (!response.ok) {
-            if ((response.status === 429 || response.status >= 500) && attempt < maxRetries) {
-              await new Promise((r) => setTimeout(r, delay));
-              delay *= 2;
-              continue;
-            }
-            const errText = await response.text();
-            throw new Error(`API 狀態碼 ${response.status}：${errText.slice(0, 120)}`);
-          }
-
-          const result = await response.json();
-          const rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!rawText) {
-            throw new Error('Gemini 回傳內容為空，請稍後再試。');
-          }
-          const parsed = JSON.parse(rawText);
-          latestLlmOutput = parsed;
-          return parsed;
-        } catch (err) {
-          if (attempt === maxRetries) {
-            throw err;
-          }
-          await new Promise((r) => setTimeout(r, delay));
-          delay *= 2;
-        }
+    function openApiModal() {
+      const key = getApiKey();
+      document.getElementById('apiKeyInput').value = key;
+      document.getElementById('apiSavedHint').classList.toggle('hidden', !key);
+      document.getElementById('apiModal').classList.remove('hidden');
+    }
+    function closeApiModal() {
+      document.getElementById('apiModal').classList.add('hidden');
+    }
+    function saveApiKey() {
+      const val = document.getElementById('apiKeyInput').value.trim();
+      if (!val) {
+        showToast('請先貼上有效的 Gemini API 金鑰（AIza... 開頭）');
+        return;
+      }
+      localStorage.setItem(STORAGE_KEY, val);
+      updateApiButtonUI();
+      closeApiModal();
+      showToast('已儲存 Gemini API 金鑰至瀏覽器，下次開啟免重填！');
+    }
+    function clearApiKey() {
+      localStorage.removeItem(STORAGE_KEY);
+      document.getElementById('apiKeyInput').value = '';
+      document.getElementById('apiSavedHint').classList.add('hidden');
+      updateApiButtonUI();
+      showToast('已清除記憶的 API 金鑰。');
+    }
+    function updateApiButtonUI() {
+      const hasKey = Boolean(getApiKey());
+      const btn = document.getElementById('apiKeyBtn');
+      const dot = document.getElementById('apiDot');
+      const txt = document.getElementById('apiBtnText');
+      if (hasKey) {
+        btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-teal-200 bg-teal-50 text-teal-800 hover:bg-teal-100 transition';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        txt.textContent = 'Gemini 就緒';
+      } else {
+        btn.className = 'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        txt.textContent = '設定 Gemini Key';
       }
     }
 
-    // =========================================================================
-    // 3. 瀏覽器原生語音朗讀 (Web Speech API) 與複製工具
-    // =========================================================================
-    let activeSpeechBtn = null;
+    // 呼叫 Gemini API（強制回傳 JSON）
+    async function callGemini(systemPrompt, userPrompt) {
+      const apiKey = getApiKey();
+      if (!apiKey) {
+        openApiModal();
+        throw new Error('請先在右上角貼上你的 Gemini API 金鑰（AIza... 開頭）');
+      }
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${MODEL_NAME}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.6
+          }
+        })
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`API 狀態碼 ${res.status}：${errText.slice(0, 180)}`);
+      }
+      const data = await res.json();
+      const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+      const parsed = JSON.parse(raw);
+      lastOutput = parsed;
+      return parsed;
+    }
 
-    function speakText(text, rate = 1.0, btnEl = null) {
+    // 語音朗讀：強制使用美式英文 en-US
+    function speakEnglish(text, rate = 1.0) {
       if (!('speechSynthesis' in window)) {
-        showToast('你的瀏覽器不支援原生語音朗讀');
+        showToast('此瀏覽器不支援語音朗讀功能');
         return;
       }
       window.speechSynthesis.cancel();
-      if (activeSpeechBtn) {
-        activeSpeechBtn.classList.remove('speaking-pulse', 'ring-2', 'ring-teal-400');
-      }
-
       const utter = new SpeechSynthesisUtterance(text);
-      // 簡單偵測是否包含中文字，若幾乎全英文則用 en-US，否則用 zh-TW
-      const hasChinese = /[\u4e00-\u9fff]/.test(text);
-      utter.lang = hasChinese ? 'zh-TW' : 'en-US';
+      utter.lang = 'en-US';
       utter.rate = rate;
-
-      if (btnEl) {
-        activeSpeechBtn = btnEl;
-        btnEl.classList.add('speaking-pulse', 'ring-2', 'ring-teal-400');
-      }
-
-      utter.onend = () => {
-        if (btnEl) btnEl.classList.remove('speaking-pulse', 'ring-2', 'ring-teal-400');
-      };
-      utter.onerror = () => {
-        if (btnEl) btnEl.classList.remove('speaking-pulse', 'ring-2', 'ring-teal-400');
-      };
-
+      const voices = window.speechSynthesis.getVoices();
+      const usVoice = voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang.startsWith('en'));
+      if (usVoice) utter.voice = usVoice;
       window.speechSynthesis.speak(utter);
     }
 
-    function copyTextToClipboard(text) {
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      temp.style.position = 'fixed';
-      temp.style.opacity = '0';
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        showToast('已複製句子到剪貼簿！');
-      } catch (e) {
-        showToast('複製失敗，請手動選取');
-      }
-      document.body.removeChild(temp);
+    function copyText(text) {
+      navigator.clipboard?.writeText(text).then(() => showToast('已複製英文金句：' + text));
     }
 
-    // =========================================================================
-    // 4. 工具函式：Toast、JSON 高亮、HTML 跳脫
-    // =========================================================================
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function syntaxHighlightJson(obj, isDark = true) {
-      const safe = escapeHtml(JSON.stringify(obj, null, 2));
-      return safe.replace(
-        /("(\\u[a-zA-Z0-9]{4}|\\[^u]|[^\\"])*"(\s*:)?|\b(true|false|null)\b|-?\d+(?:\.\d*)?(?:[eE][+\-]?\d+)?)/g,
-        (match) => {
-          let cls = isDark ? 'text-amber-300' : 'text-amber-700';
-          if (/^"/.test(match)) {
-            if (/:$/.test(match)) {
-              cls = isDark ? 'text-teal-300 font-medium' : 'text-teal-700 font-semibold';
-            } else {
-              cls = isDark ? 'text-emerald-300' : 'text-emerald-700';
-            }
-          } else if (/true|false/.test(match)) {
-            cls = isDark ? 'text-purple-300 font-medium' : 'text-purple-700 font-medium';
-          } else if (/null/.test(match)) {
-            cls = 'text-slate-400 italic';
-          }
-          return `<span class="${cls}">${match}</span>`;
-        }
-      );
-    }
-
-    let toastTimer = null;
     function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-text').textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-2');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-2');
-      }, 2600);
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 4200);
     }
 
-    function calculateOverallMastery() {
-      if (!courseState.curriculum_dag.length) return 0;
-      const sum = courseState.curriculum_dag.reduce((acc, u) => acc + (u.mastery_score || 0), 0);
-      return Math.round(sum / courseState.curriculum_dag.length);
+    function toggleOutputBox() {
+      outputExpanded = !outputExpanded;
+      document.getElementById('outputJsonView').classList.toggle('hidden', !outputExpanded);
+      document.getElementById('outputToggleLabel').textContent = outputExpanded ? '收合 ▲' : '展開 ▼';
     }
 
-    // =========================================================================
-    // 5. 渲染頂部進度條與右側監控面板
-    // =========================================================================
-    function renderHeaderAndSteps() {
-      const overall = calculateOverallMastery();
-      const bar = document.getElementById('header-mastery-bar');
-      const txt = document.getElementById('header-mastery-text');
-      if (bar) bar.style.width = `${overall}%`;
-      if (txt) txt.textContent = `${overall}%`;
-
-      const nav = document.getElementById('step-indicator');
-      const currentIdx = PHASES.findIndex((p) => p.id === courseState.state_machine.phase);
-
-      nav.innerHTML = PHASES.map((phase, idx) => {
-        const isCurrent = idx === currentIdx;
-        const isDone = idx < currentIdx;
-
-        let circle = 'bg-slate-200 text-slate-500';
-        let label = 'text-slate-400';
-        if (isCurrent) {
-          circle = 'bg-teal-600 text-white ring-4 ring-teal-100';
-          label = 'text-teal-800 font-bold';
-        } else if (isDone) {
-          circle = 'bg-emerald-500 text-white';
-          label = 'text-slate-700 font-medium';
-        }
-
-        const line =
-          idx < PHASES.length - 1
-            ? `<div class="flex-1 h-0.5 mx-1 sm:mx-2 rounded-full ${isDone ? 'bg-emerald-400' : 'bg-slate-200'}"></div>`
-            : '';
-
-        return `
-          <div class="flex items-center ${idx < PHASES.length - 1 ? 'flex-1' : ''}">
-            <div class="flex items-center gap-2 shrink-0">
-              <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold transition-all ${circle}">
-                ${isDone ? '✓' : idx + 1}
-              </div>
-              <div class="leading-tight">
-                <div class="text-xs ${label}">${phase.label}</div>
-                <div class="text-[10px] font-mono text-slate-400">${phase.en}</div>
-              </div>
-            </div>
-            ${line}
-          </div>
-        `;
-      }).join('');
+    function resetApp() {
+      courseState = defaultState();
+      currentLesson = null;
+      currentQuiz = null;
+      lastOutput = { status: 'ready', model: MODEL_NAME, note: '已重置，請重新選擇英文生活場景。' };
+      renderAll();
     }
 
-    function buildMonitorHtml() {
-      const phaseObj = PHASES.find((p) => p.id === courseState.state_machine.phase) || PHASES[0];
-      return `
-        <!-- Active Agent 卡片 -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-3.5 flex items-center justify-between gap-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-lg shrink-0">
-              ${phaseObj.icon}
-            </div>
-            <div class="min-w-0">
-              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Active Agent Node</div>
-              <div class="text-sm font-bold text-slate-900 truncate">${phaseObj.agent}</div>
-            </div>
-          </div>
-          <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-teal-50 text-teal-700 border border-teal-100 shrink-0">
-            ${phaseObj.en}
-          </span>
-        </div>
-
-        <!-- CourseState JSON -->
-        <div class="bg-slate-900 rounded-2xl border border-slate-800 shadow-sm overflow-hidden">
-          <div class="px-4 py-2.5 bg-slate-950/60 border-b border-slate-800 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-              <span class="text-xs font-mono font-medium text-slate-200">CourseState.json</span>
-            </div>
-            <span class="text-[10px] font-mono text-teal-300 bg-teal-500/15 px-2 py-0.5 rounded-md">狀態唯一真相</span>
-          </div>
-          <div class="p-3.5 overflow-x-auto max-h-[290px] overflow-y-auto json-flash">
-            <pre class="text-[11px] leading-relaxed font-mono text-slate-200">${syntaxHighlightJson(courseState, true)}</pre>
-          </div>
-        </div>
-
-        <!-- 最新真實 Gemini Structured Output -->
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-          <button
-            type="button"
-            onclick="toggleLlmOutputPanel()"
-            class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-50 transition-colors cursor-pointer"
-          >
-            <div class="flex items-center gap-2 min-w-0">
-              <span class="w-5 h-5 rounded-md bg-amber-50 text-amber-600 text-[11px] font-bold flex items-center justify-center shrink-0">{}</span>
-              <span class="text-xs font-bold text-slate-700 truncate">最新 Gemini Structured Output</span>
-            </div>
-            <span class="text-xs text-slate-400">${isLlmPanelOpen ? '收合 ▲' : '展開 ▼'}</span>
-          </button>
-          <div class="${isLlmPanelOpen ? '' : 'hidden'} border-t border-slate-100 bg-slate-50 p-3.5 overflow-x-auto max-h-[240px] overflow-y-auto">
-            <pre class="text-[11px] leading-relaxed font-mono text-slate-700">${syntaxHighlightJson(latestLlmOutput, false)}</pre>
-          </div>
-        </div>
-      `;
+    function calcMastery() {
+      const nodes = courseState.curriculum_dag;
+      if (!nodes.length) return 0;
+      const sum = nodes.reduce((acc, n) => acc + (n.mastery_score || 0), 0);
+      return Math.round(sum / nodes.length);
     }
 
-    function toggleLlmOutputPanel() {
-      isLlmPanelOpen = !isLlmPanelOpen;
-      renderMonitorPanels();
-    }
-
-    function renderMonitorPanels() {
-      const html = buildMonitorHtml();
-      const desktop = document.getElementById('monitor-desktop-slot');
-      const mobile = document.getElementById('monitor-mobile-slot');
-      if (desktop) desktop.innerHTML = html;
-      if (mobile) mobile.innerHTML = html;
-    }
-
-    // =========================================================================
-    // 6. 載入中遮罩渲染
-    // =========================================================================
-    function renderLoadingOverlay(card) {
-      if (!isLoading) return;
-      const overlay = document.createElement('div');
-      overlay.className = 'absolute inset-0 z-20 bg-white/85 backdrop-blur-xs rounded-3xl flex flex-col items-center justify-center p-6 text-center animate-fade-up';
-      overlay.innerHTML = `
-        <div class="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-100 flex items-center justify-center mb-3">
-          <svg class="w-6 h-6 text-teal-600 animate-spin" fill="none" viewBox="0 0 24 24">
-            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-          </svg>
-        </div>
-        <div class="text-sm font-bold text-slate-800">${escapeHtml(loadingMessage)}</div>
-        <div class="text-xs text-slate-500 mt-1">正在呼叫 Gemini API 產生結構化 JSON...</div>
-      `;
-      card.appendChild(overlay);
-    }
-
-    // =========================================================================
-    // 7. 各階段 UI 與真實 Gemini API 動作
-    // =========================================================================
-    function renderStage() {
-      const card = document.getElementById('main-stage-card');
-      const phase = courseState.state_machine.phase;
-
-      if (phase === 'DIAGNOSE') renderDiagnoseStage(card);
-      else if (phase === 'CURRICULUM') renderCurriculumStage(card);
-      else if (phase === 'TEACH') renderTeachStage(card);
-      else if (phase === 'QUIZ') renderQuizStage(card);
-      else if (phase === 'UPDATE') renderUpdateStage(card);
-
-      renderLoadingOverlay(card);
-    }
-
-    // ---------- 階段 1：DIAGNOSE (開口心理診斷) ----------
-    function renderDiagnoseStage(card) {
-      card.innerHTML = `
-        <div class="animate-fade-up">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-100">
-              步驟 1 / 5 · 開口心理診斷
-            </span>
-            <span class="text-xs text-slate-400">免打字一鍵啟動</span>
-          </div>
-
-          <h2 class="text-xl sm:text-2xl font-bold text-slate-900 mb-1.5">今天想先練習哪個生活場景？</h2>
-          <p class="text-sm text-slate-600 mb-4">
-            選一個你最常卡住的情境，不用擔心文法，我們只學台灣人每天真正會講的順口短句。
-          </p>
-
-          <!-- 預設場景膠囊按鈕 -->
-          <div class="flex flex-wrap gap-2 mb-3">
-            ${PRESET_SCENARIOS.map(
-              (s) => `
-              <button
-                type="button"
-                onclick="selectScenarioPreset('${escapeHtml(s.value)}')"
-                class="px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-medium border transition-all cursor-pointer ${
-                  selectedScenarioInput === s.value
-                    ? 'bg-teal-600 text-white border-teal-600 shadow-sm'
-                    : 'bg-white text-slate-700 border-slate-200 hover:border-teal-300 hover:bg-teal-50/50'
-                }"
-              >
-                ${s.label}
-              </button>`
-            ).join('')}
-          </div>
-
-          <!-- 自由輸入場景 -->
-          <div class="mb-6">
-            <label for="scenario-input" class="block text-xs font-semibold text-slate-500 mb-1.5">或自行輸入想練習的生活場景：</label>
-            <input
-              id="scenario-input"
-              type="text"
-              value="${escapeHtml(selectedScenarioInput)}"
-              placeholder="例如：跟房東反映冷氣不冷、在髮廊跟設計師溝通..."
-              class="w-full px-4 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 transition-colors"
-            />
-          </div>
-
-          <!-- 不敢開口的原因（一鍵點選） -->
-          <div class="mb-6">
-            <div class="text-sm font-bold text-slate-800 mb-2.5">是什麼讓你平常比較「不敢開口」？（點選最貼近的一個）</div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              ${ANXIETY_OPTIONS.map(
-                (opt) => `
-                <button
-                  type="button"
-                  onclick="selectAnxiety('${opt.id}')"
-                  class="text-left p-3.5 rounded-2xl border transition-all cursor-pointer ${
-                    selectedAnxietyId === opt.id
-                      ? 'bg-amber-50/80 border-amber-400 ring-2 ring-amber-100'
-                      : 'bg-white border-slate-200 hover:border-amber-200 hover:bg-amber-50/30'
-                  }"
-                >
-                  <div class="flex items-center gap-2 mb-1">
-                    <span class="text-lg">${opt.icon}</span>
-                    <span class="text-sm font-bold text-slate-900">${opt.title}</span>
-                  </div>
-                  <p class="text-xs text-slate-600 leading-relaxed">${opt.desc}</p>
-                </button>`
-              ).join('')}
-            </div>
-          </div>
-
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
-            <span class="text-xs text-slate-500">🌱 送出後，Gemini 將為你生成 4 個「只要學會這 1 句」的微單元。</span>
-            <button
-              type="button"
-              onclick="submitDiagnose()"
-              class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold shadow-sm transition-colors cursor-pointer"
-            >
-              開始生成專屬微課綱
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      `;
-
-      document.getElementById('scenario-input').addEventListener('input', (e) => {
-        selectedScenarioInput = e.target.value;
-      });
-    }
-
-    function selectScenarioPreset(val) {
-      selectedScenarioInput = val;
-      renderStage();
-    }
-
-    function selectAnxiety(id) {
-      selectedAnxietyId = id;
-      renderStage();
-    }
-
-    async function submitDiagnose() {
-      const scenario = selectedScenarioInput.trim() || PRESET_SCENARIOS[0].value;
-      const anxietyObj = ANXIETY_OPTIONS.find((a) => a.id === selectedAnxietyId) || ANXIETY_OPTIONS[0];
-
-      courseState.scenario = scenario;
-      courseState.learner_profile.anxiety_reason = anxietyObj.title;
-      courseState.learner_profile.weak_spots = [anxietyObj.title];
+    // --- 狀態機動作 ---
+    async function generateCurriculum() {
+      const input = document.getElementById('scenarioInput')?.value?.trim();
+      if (input) courseState.scenario = input;
+      if (!courseState.learner_profile.weak_spots.includes(courseState.learner_profile.anxiety_reason)) {
+        courseState.learner_profile.weak_spots = [courseState.learner_profile.anxiety_reason];
+      }
 
       isLoading = true;
-      loadingMessage = '課綱規劃師正在為你量身打造 4 個生活微單元...';
-      renderStage();
-
+      renderAll();
       try {
-        const schema = {
-          type: 'OBJECT',
-          properties: {
-            encouragement: { type: 'STRING' },
-            units: {
-              type: 'ARRAY',
-              items: {
-                type: 'OBJECT',
-                properties: {
-                  unit_id: { type: 'STRING' },
-                  title: { type: 'STRING' },
-                  one_sentence_goal: { type: 'STRING' },
-                  prerequisites: { type: 'ARRAY', items: { type: 'STRING' } },
-                },
-                required: ['unit_id', 'title', 'one_sentence_goal', 'prerequisites'],
-              },
-            },
-          },
-          required: ['encouragement', 'units'],
-        };
-
-        const data = await callGeminiStructured({
-          systemInstruction:
-            '你是「課綱規劃師（Planner）」，專精把台灣日常生活情境拆解成零壓力、超好開口的微單元。請使用繁體中文（台灣口語習慣）。',
-          userPrompt: `練習場景：${scenario}\n使用者不敢開口的原因：${anxietyObj.title}\n\n請生成 4 個循序漸進的生活微單元（DAG 順序，後一個單元的前置依賴是前一個 unit_id）。每個單元必須包含「只要學會這 1 句」（one_sentence_goal），要短、自然、台灣人天天會講。另外給一句溫暖的開場鼓勵（encouragement）。`,
-          responseSchema: schema,
-        });
-
-        courseState.curriculum_dag = (data.units || []).slice(0, 4).map((u, idx) => ({
-          unit_id: u.unit_id || `u${idx + 1}`,
-          title: u.title,
-          one_sentence_goal: u.one_sentence_goal,
-          prerequisites: idx === 0 ? [] : [data.units[idx - 1]?.unit_id || `u${idx}`],
+        const sys = `你是一位專教台灣人克服「不敢開口講英文」的頂級美式生活口語課程規劃師。
+請使用「繁體中文」進行說明與標題，並為目標生活場景設計 4 個「每次只要學會 1 句道地美式英文」的微單元。
+必須嚴格回傳以下 JSON 格式：
+{
+  "welcome_note": "給使用者的繁體中文鼓勵（1句，零壓力）",
+  "curriculum_nodes": [
+    {
+      "unit_id": "u1",
+      "title": "單元中文標題（如：自然打招呼與點餐起手式）",
+      "goal": "這單元能讓你用英文做到什麼（中文）",
+      "preview_en": "這單元代表性的一句短美式英文"
+    }
+  ]
+}`;
+        const user = `場景：${courseState.scenario}\n不敢開口的原因：${courseState.learner_profile.anxiety_reason}`;
+        const res = await callGemini(sys, user);
+        courseState.curriculum_dag = (res.curriculum_nodes || []).map((n, idx) => ({
+          unit_id: n.unit_id || `u${idx + 1}`,
+          title: n.title,
+          goal: n.goal,
+          preview_en: n.preview_en,
           mastery_score: 0,
-          status: idx === 0 ? 'in_progress' : 'locked',
-          remedial_inserted: false,
+          status: idx === 0 ? 'in_progress' : 'locked'
         }));
-
         courseState.state_machine.phase = 'CURRICULUM';
         courseState.state_machine.current_unit_id = courseState.curriculum_dag[0]?.unit_id || null;
-        courseState.state_machine.next_action = 'start_first_unit';
-        showToast('微課綱生成完成！');
-      } catch (err) {
-        showToast(`API 呼叫失敗：${err.message}`);
+      } catch (e) {
+        showToast(e.message);
       } finally {
         isLoading = false;
         renderAll();
       }
     }
 
-    // ---------- 階段 2：CURRICULUM (動態微課綱) ----------
-    function renderCurriculumStage(card) {
-      const unitsHtml = courseState.curriculum_dag
-        .map((u, idx) => {
-          const isMastered = u.status === 'mastered';
-          const isCurrent = u.status === 'in_progress';
-          const isRemedial = u.remedial_inserted;
-
-          let box = 'bg-slate-50 border-slate-200 opacity-85';
-          let badge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-200 text-slate-600">未解鎖</span>`;
-          let bar = 'bg-slate-300';
-
-          if (isMastered) {
-            box = 'bg-emerald-50/50 border-emerald-200';
-            badge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">已達標 ✓</span>`;
-            bar = 'bg-emerald-500';
-          } else if (isCurrent) {
-            box = 'bg-teal-50/50 border-teal-300 ring-1 ring-teal-200';
-            badge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-teal-600 text-white">當前微單元</span>`;
-            bar = 'bg-teal-600';
-          } else if (isRemedial) {
-            box = 'bg-amber-50/70 border-amber-300';
-            badge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">補救微單元</span>`;
-            bar = 'bg-amber-500';
-          }
-
-          return `
-            <div class="p-4 rounded-2xl border ${box} transition-all">
-              <div class="flex items-start justify-between gap-2 mb-1.5">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-xs font-mono font-bold text-slate-400">U${idx + 1}</span>
-                  <h3 class="text-sm sm:text-base font-bold text-slate-900 truncate">${escapeHtml(u.title)}</h3>
-                </div>
-                ${badge}
-              </div>
-
-              <div class="p-2.5 rounded-xl bg-white/90 border border-slate-200/70 mb-2.5 flex items-center justify-between gap-2">
-                <div class="text-xs sm:text-sm text-slate-700 min-w-0">
-                  <span class="text-[11px] font-semibold text-teal-700 mr-1">只要學會這 1 句：</span>
-                  <span class="font-medium">「${escapeHtml(u.one_sentence_goal)}」</span>
-                </div>
-                <button
-                  type="button"
-                  onclick="speakText('${escapeHtml(u.one_sentence_goal).replace(/'/g, "\\'")}', 0.85, this)"
-                  class="shrink-0 p-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-700 text-xs font-medium cursor-pointer"
-                  title="先聽看看發音"
-                >
-                  🔊
-                </button>
-              </div>
-
-              <div class="flex items-center gap-2">
-                <div class="flex-1 h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                  <div class="h-full ${bar} rounded-full transition-all duration-500" style="width: ${u.mastery_score}%"></div>
-                </div>
-                <span class="text-[11px] font-mono font-semibold text-slate-500">${u.mastery_score}%</span>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-
-      const activeUnit = courseState.curriculum_dag.find((u) => u.unit_id === courseState.state_machine.current_unit_id) || courseState.curriculum_dag[0];
-
-      card.innerHTML = `
-        <div class="animate-fade-up">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-100">
-              步驟 2 / 5 · 動態微課綱
-            </span>
-            <span class="text-xs text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
-              場景：${escapeHtml(courseState.scenario.slice(0, 18))}${courseState.scenario.length > 18 ? '...' : ''}
-            </span>
-          </div>
-
-          <h2 class="text-xl font-bold text-slate-900 mb-1.5">你的專屬開口地圖 (DAG)</h2>
-          <p class="text-sm text-slate-600 mb-4">
-            ${escapeHtml(latestLlmOutput?.encouragement || '不用一次背一堆，我們一次只攻克 1 個微單元、1 句自然話！')}
-          </p>
-
-          <div class="space-y-3 mb-6">
-            ${unitsHtml}
-          </div>
-
-          <div class="flex justify-end">
-            <button
-              type="button"
-              onclick="startTeachPhase()"
-              class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold shadow-sm transition-colors cursor-pointer"
-            >
-              開始練習：${escapeHtml(activeUnit ? activeUnit.title : '第一單元')}
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-              </svg>
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    async function startTeachPhase() {
+    async function startUnit(unitId) {
+      const unit = courseState.curriculum_dag.find(u => u.unit_id === unitId);
+      if (!unit) return;
+      courseState.state_machine.current_unit_id = unitId;
       courseState.state_machine.phase = 'TEACH';
-      courseState.state_machine.turn_count_in_unit = 0;
-      teachHistory = [];
-      await callTutorTurn('請開始教我這個單元的第一句生活口語！');
+      courseState.state_machine.turn_count_in_unit = 1;
+      await fetchLesson(unit, '開始這個單元，教我最自然、超好記的第一句美式英文！');
     }
 
-    // ---------- 階段 3：TEACH (蘇格拉底式生活口語引導) ----------
-    async function callTutorTurn(userMessage) {
-      const unit = courseState.curriculum_dag.find((u) => u.unit_id === courseState.state_machine.current_unit_id) || courseState.curriculum_dag[0];
-      if (teachHistory.length > 0 || userMessage !== '請開始教我這個單元的第一句生活口語！') {
-        teachHistory.push({ role: 'user', text: userMessage });
-      }
-
+    async function fetchLesson(unit, learnerReply) {
       isLoading = true;
-      loadingMessage = '生活口語家教正在幫你把句子變得更順口...';
-      renderStage();
-
+      renderAll();
       try {
-        const schema = {
-          type: 'OBJECT',
-          properties: {
-            reply_intro: { type: 'STRING' },
-            textbook_version: { type: 'STRING' },
-            daily_natural_version: { type: 'STRING' },
-            tone_and_vibe: { type: 'STRING' },
-            dialogue_example: { type: 'STRING' },
-            quick_replies: { type: 'ARRAY', items: { type: 'STRING' } },
-            internal_eval: {
-              type: 'OBJECT',
-              properties: {
-                understanding_level: { type: 'STRING' },
-                mastery_delta: { type: 'NUMBER' },
-              },
-              required: ['understanding_level', 'mastery_delta'],
-            },
-            next_action: { type: 'STRING' },
-          },
-          required: ['reply_intro', 'textbook_version', 'daily_natural_version', 'tone_and_vibe', 'dialogue_example', 'quick_replies', 'internal_eval', 'next_action'],
-        };
+        const sys = `你是一位溫柔、幽默的美式英文生活口語私人家教（對象是台灣人，怕文法錯不敢開口）。
+規則：
+1. 「說法對比」中的 textbook_en 是台灣課本死板寫法；natural_en 是美國人每天真的會脫口而出的道地美式口語短句。
+2. 所有解釋與提示用「繁體中文（台灣口語）」。
+3. 提供 3 個免打字的快捷回覆按鈕（quick_replies），讓使用者只用點的也能互動。
+4. 嚴格回傳 JSON：
+{
+  "coach_intro": "簡短繁體中文開場或回饋（1-2句）",
+  "textbook_en": "課本死板英文",
+  "natural_en": "道地美式英文口語短句",
+  "pronunciation_tip": "中文諧音連音節奏小撇步",
+  "zh_meaning": "中文白話意思",
+  "situation_prompt": "簡短情境對話（例如店員問了一句英文，附上中文意思）",
+  "quick_replies": ["我會這樣回：...", "我再聽一次慢速", "可以直接進測驗嗎？"],
+  "mastery_delta": 35
+}`;
+        const user = `單元：${unit.title}\n目標：${unit.goal}\n場景：${courseState.scenario}\n學生剛才反應：${learnerReply}\n目前輪數：${courseState.state_machine.turn_count_in_unit}`;
+        const res = await callGemini(sys, user);
+        currentLesson = res;
+        unit.mastery_score = Math.min(75, (unit.mastery_score || 0) + (res.mastery_delta || 30));
 
-        const historySummary = teachHistory.slice(-4).map((h) => `${h.role === 'user' ? '學生' : '家教'}: ${h.text || h.card?.daily_natural_version}`).join('\n');
-
-        const data = await callGeminiStructured({
-          systemInstruction:
-            '你是「溫柔且接地氣的台灣生活口語私人家教（Tutor）」，專為「不敢開口、開不了口」的學習者設計。每次只教 1 句超短、台灣人真正會講的自然句子。一定要對比「死板寫法 (textbook_version)」與「天天朗朗上口版 (daily_natural_version)」，並標注情緒語氣 (tone_and_vibe) 與 2 句實戰接話示範 (dialogue_example)。另外提供 3 個給學生直接點擊的「免打字快捷回覆按鈕 (quick_replies)」。',
-          userPrompt: `練習場景：${courseState.scenario}\n不敢開口原因：${courseState.learner_profile.anxiety_reason}\n當前單元：${unit?.title}（目標句：${unit?.one_sentence_goal}）\n近期對話：\n${historySummary}\n\n學生剛剛說/點了：「${userMessage}」\n請給出下一張口語引導卡片。`,
-          responseSchema: schema,
-        });
-
-        courseState.state_machine.turn_count_in_unit += 1;
-        courseState.state_machine.next_action = data.next_action || 'practice';
-        if (unit) {
-          unit.mastery_score = Math.min(75, Math.max(0, unit.mastery_score + (Number(data.internal_eval?.mastery_delta) || 15)));
-        }
-
-        // 收入口袋金句
-        if (data.daily_natural_version && !courseState.pocket_phrases.some((p) => p.phrase === data.daily_natural_version)) {
-          courseState.pocket_phrases.push({
-            phrase: data.daily_natural_version,
-            tone: data.tone_and_vibe,
-            unit_title: unit?.title || '生活口語',
+        // 自動存入口袋金句卡
+        if (res.natural_en && !courseState.pocket_cards.some(c => c.en === res.natural_en)) {
+          courseState.pocket_cards.push({
+            unit_title: unit.title,
+            en: res.natural_en,
+            zh: res.zh_meaning,
+            tip: res.pronunciation_tip
           });
         }
-
-        teachHistory.push({ role: 'tutor', card: data });
-      } catch (err) {
-        showToast(`家教連線失敗：${err.message}`);
+      } catch (e) {
+        showToast(e.message);
       } finally {
         isLoading = false;
         renderAll();
       }
     }
 
-    function renderTeachStage(card) {
-      const unit = courseState.curriculum_dag.find((u) => u.unit_id === courseState.state_machine.current_unit_id) || courseState.curriculum_dag[0];
-      const latestTutorCard = [...teachHistory].reverse().find((h) => h.role === 'tutor')?.card;
-      const quickReplies = latestTutorCard?.quick_replies?.length
-        ? latestTutorCard.quick_replies
-        : ['這句好順！再教我一句變體', '有點卡，幫我換個更簡單的比喻', '我想看實際對話怎麼接'];
-
-      const historyHtml = teachHistory
-        .map((item) => {
-          if (item.role === 'user') {
-            return `
-              <div class="flex justify-end animate-fade-up">
-                <div class="max-w-[82%] bg-teal-600 text-white rounded-2xl rounded-tr-sm px-4 py-2 text-sm shadow-xs">
-                  ${escapeHtml(item.text)}
-                </div>
-              </div>
-            `;
-          }
-          const c = item.card;
-          const safeDaily = escapeHtml(c.daily_natural_version).replace(/'/g, "\\'");
-          return `
-            <div class="flex items-start gap-2.5 animate-fade-up">
-              <div class="w-8 h-8 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center text-sm shrink-0 mt-1">
-                🗣️
-              </div>
-              <div class="flex-1 bg-slate-50 border border-slate-200 rounded-2xl rounded-tl-sm p-4 space-y-3 shadow-xs">
-                <p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(c.reply_intro)}</p>
-
-                <!-- 死板寫法 vs 天天朗朗上口版 對比卡 -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  <div class="p-3 rounded-xl bg-white border border-slate-200/90">
-                    <div class="text-[11px] font-semibold text-slate-400 mb-1">❌ 死板寫法（課本感）</div>
-                    <div class="text-xs sm:text-sm text-slate-500 line-through decoration-slate-300">
-                      ${escapeHtml(c.textbook_version)}
-                    </div>
-                  </div>
-                  <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-200">
-                    <div class="text-[11px] font-bold text-teal-700 mb-1">✨ 天天朗朗上口版</div>
-                    <div class="text-sm sm:text-base font-bold text-teal-950">
-                      ${escapeHtml(c.daily_natural_version)}
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 情緒語氣與發音工具列 -->
-                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200">
-                    🎭 語氣：${escapeHtml(c.tone_and_vibe)}
-                  </span>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <button
-                      type="button"
-                      onclick="speakText('${safeDaily}', 0.8, this)"
-                      class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-teal-300 hover:bg-teal-50 text-xs font-medium text-slate-700 transition-colors cursor-pointer"
-                    >
-                      🐢 0.8x 慢速
-                    </button>
-                    <button
-                      type="button"
-                      onclick="speakText('${safeDaily}', 1.0, this)"
-                      class="px-2.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-medium transition-colors cursor-pointer"
-                    >
-                      🔊 1.0x 自然
-                    </button>
-                    <button
-                      type="button"
-                      onclick="copyTextToClipboard('${safeDaily}')"
-                      class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-xs font-medium text-slate-600 transition-colors cursor-pointer"
-                    >
-                      📋 複製
-                    </button>
-                  </div>
-                </div>
-
-                <!-- 實戰對話示範 -->
-                <div class="p-3 rounded-xl bg-white border border-slate-200/70 text-xs text-slate-600 leading-relaxed whitespace-pre-line">
-                  <div class="font-bold text-slate-700 mb-1">💬 實際對話怎麼接：</div>
-                  ${escapeHtml(c.dialogue_example)}
-                </div>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
-
-      card.innerHTML = `
-        <div class="animate-fade-up flex flex-col">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-100">
-              步驟 3 / 5 · 生活口語引導
-            </span>
-            <div class="flex items-center gap-2 text-xs">
-              <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-mono">
-                輪數 ${courseState.state_machine.turn_count_in_unit}
-              </span>
-              <span class="px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 font-mono font-semibold">
-                熟練度 ${unit ? unit.mastery_score : 0}%
-              </span>
-            </div>
-          </div>
-
-          <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-3">
-            ${escapeHtml(unit ? unit.title : '生活口語練習')}
-          </h2>
-
-          <!-- 對話區 -->
-          <div id="teach-scroll" class="space-y-4 max-h-[420px] overflow-y-auto pr-1 mb-4">
-            ${historyHtml || '<p class="text-sm text-slate-400 text-center py-8">正在載入第一句...</p>'}
-          </div>
-
-          <!-- 免打字快捷回覆按鈕 -->
-          <div class="p-3.5 rounded-2xl bg-amber-50/60 border border-amber-200/80 mb-3">
-            <div class="text-[11px] font-bold text-amber-800 mb-2">
-              ✨ 不敢打字？直接點一下繼續練習：
-            </div>
-            <div class="flex flex-wrap gap-2">
-              ${quickReplies
-                .map(
-                  (qr) => `
-                <button
-                  type="button"
-                  onclick="callTutorTurn('${escapeHtml(qr).replace(/'/g, "\\'")}')"
-                  class="px-3 py-2 rounded-xl bg-white border border-amber-200 hover:border-teal-400 hover:bg-teal-50 text-xs font-medium text-slate-700 transition-colors cursor-pointer"
-                >
-                  ${escapeHtml(qr)}
-                </button>`
-                )
-                .join('')}
-              <button
-                type="button"
-                onclick="goToQuizPhase()"
-                class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer sm:ml-auto"
-              >
-                準備好了，去小測驗 →
-              </button>
-            </div>
-          </div>
-
-          <!-- 自由打字區 -->
-          <form id="teach-form" class="flex gap-2">
-            <input
-              id="teach-free-input"
-              type="text"
-              placeholder="也可以隨意問問題或試著接一句..."
-              class="flex-1 px-4 py-2.5 rounded-2xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"
-            />
-            <button
-              type="submit"
-              class="px-4 py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white text-sm font-medium transition-colors cursor-pointer shrink-0"
-            >
-              送出
-            </button>
-          </form>
-        </div>
-      `;
-
-      const sc = document.getElementById('teach-scroll');
-      if (sc) sc.scrollTop = sc.scrollHeight;
-
-      document.getElementById('teach-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const val = document.getElementById('teach-free-input').value.trim();
-        if (!val) return;
-        callTutorTurn(val);
-      });
-    }
-
-    // ---------- 階段 4：QUIZ (零壓力情境驗收) ----------
-    async function goToQuizPhase() {
-      courseState.state_machine.phase = 'QUIZ';
-      courseState.state_machine.next_action = 'generate_quiz';
-      currentQuiz = null;
-      lastQuizEvaluation = null;
-
-      const unit = courseState.curriculum_dag.find((u) => u.unit_id === courseState.state_machine.current_unit_id) || courseState.curriculum_dag[0];
-      isLoading = true;
-      loadingMessage = '溫柔閱卷官正在出一道零壓力情境題...';
-      renderAll();
-
-      try {
-        const schema = {
-          type: 'OBJECT',
-          properties: {
-            question_scenario: { type: 'STRING' },
-            options: {
-              type: 'ARRAY',
-              items: {
-                type: 'OBJECT',
-                properties: {
-                  id: { type: 'STRING' },
-                  text: { type: 'STRING' },
-                },
-                required: ['id', 'text'],
-              },
-            },
-            best_option_id: { type: 'STRING' },
-            rubric_focus: { type: 'STRING' },
-          },
-          required: ['question_scenario', 'options', 'best_option_id', 'rubric_focus'],
-        };
-
-        currentQuiz = await callGeminiStructured({
-          systemInstruction:
-            '你是「嚴格但溫柔的生活口語閱卷官（Examiner）」。請根據學習單元，出一道生活情境選擇題（免打長文），提供 3 個選項（A、B、C），其中 1 個最自然順口，另 2 個分別是「太死板」或「不夠禮貌/不自然」。使用繁體中文（台灣口語）。',
-          userPrompt: `練習場景：${courseState.scenario}\n當前單元：${unit?.title}（目標句：${unit?.one_sentence_goal}）\n請出一道零壓力情境選擇題。`,
-          responseSchema: schema,
-        });
-      } catch (err) {
-        showToast(`出題失敗：${err.message}`);
-      } finally {
-        isLoading = false;
-        renderAll();
-      }
-    }
-
-    async function submitQuizChoice(optionId, optionText) {
-      const unit = courseState.curriculum_dag.find((u) => u.unit_id === courseState.state_machine.current_unit_id) || courseState.curriculum_dag[0];
-      isLoading = true;
-      loadingMessage = '閱卷官正在溫柔批改你的選擇...';
-      renderStage();
-
-      try {
-        const schema = {
-          type: 'OBJECT',
-          properties: {
-            score: { type: 'NUMBER' },
-            passed: { type: 'BOOLEAN' },
-            encouragement: { type: 'STRING' },
-            how_to_sound_smoother: { type: 'STRING' },
-            remedial_suggestion: {
-              type: 'OBJECT',
-              properties: {
-                title: { type: 'STRING' },
-                one_sentence_goal: { type: 'STRING' },
-              },
-              required: ['title', 'one_sentence_goal'],
-            },
-          },
-          required: ['score', 'passed', 'encouragement', 'how_to_sound_smoother', 'remedial_suggestion'],
-        };
-
-        const data = await callGeminiStructured({
-          systemInstruction:
-            '你是「嚴格但溫柔的閱卷官」。請根據學生選擇的句子是否符合自然台灣生活口語給出 0-100 分（passed 規則：score >= 80）。若選錯或不夠自然，請給分數低於 80（例如 55-70），並給出溫暖鼓勵與「前置補救微單元」建議。',
-          userPrompt: `題目：${currentQuiz.question_scenario}\n最自然選項：${currentQuiz.best_option_id}\n學生選擇：${optionId}（${optionText}）\n評分重點：${currentQuiz.rubric_focus}`,
-          responseSchema: schema,
-        });
-
-        lastQuizEvaluation = data;
-        courseState.state_machine.next_action = data.passed ? 'unlock_next_unit' : 'insert_remedial_unit';
-      } catch (err) {
-        showToast(`批改失敗：${err.message}`);
-      } finally {
-        isLoading = false;
-        renderAll();
-      }
-    }
-
-    function renderQuizStage(card) {
-      if (!currentQuiz) {
-        card.innerHTML = `<div class="py-12 text-center text-sm text-slate-400">正在準備情境題...</div>`;
+    async function replyInTeach(text) {
+      const unit = courseState.curriculum_dag.find(u => u.unit_id === courseState.state_machine.current_unit_id);
+      if (!unit) return;
+      if (text.includes('進測驗')) {
+        await triggerQuiz();
         return;
       }
-
-      card.innerHTML = `
-        <div class="animate-fade-up">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700 border border-teal-100">
-              步驟 4 / 5 · 零壓力情境驗收
-            </span>
-            <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
-              達標門檻：80 分
-            </span>
-          </div>
-
-          <h2 class="text-xl font-bold text-slate-900 mb-2">哪一句講起來最自然順口？</h2>
-
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 mb-5">
-            <div class="text-xs font-bold text-teal-700 mb-1">【生活情境題】</div>
-            <p class="text-sm text-slate-800 leading-relaxed">${escapeHtml(currentQuiz.question_scenario)}</p>
-          </div>
-
-          ${
-            !lastQuizEvaluation
-              ? `
-            <div class="space-y-3">
-              ${currentQuiz.options
-                .map(
-                  (opt) => `
-                <button
-                  type="button"
-                  onclick="submitQuizChoice('${escapeHtml(opt.id)}', '${escapeHtml(opt.text).replace(/'/g, "\\'")}')"
-                  class="w-full text-left p-4 rounded-2xl bg-white border border-slate-200 hover:border-teal-400 hover:bg-teal-50/40 transition-all flex items-start gap-3 cursor-pointer"
-                >
-                  <span class="w-7 h-7 rounded-xl bg-slate-100 text-slate-700 font-mono font-bold text-xs flex items-center justify-center shrink-0">
-                    ${escapeHtml(opt.id)}
-                  </span>
-                  <span class="text-sm text-slate-800 font-medium leading-relaxed">${escapeHtml(opt.text)}</span>
-                </button>`
-                )
-                .join('')}
-            </div>
-          `
-              : `
-            <div class="p-5 rounded-2xl border animate-fade-up ${
-              lastQuizEvaluation.passed
-                ? 'bg-emerald-50/70 border-emerald-200'
-                : 'bg-amber-50/80 border-amber-200'
-            }">
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-sm font-bold ${lastQuizEvaluation.passed ? 'text-emerald-800' : 'text-amber-900'}">
-                  ${lastQuizEvaluation.passed ? '🎉 太棒了，完全像母語者！' : '💛 差一點點，換個說法更順！'}
-                </span>
-                <span class="text-xl font-mono font-bold ${lastQuizEvaluation.passed ? 'text-emerald-700' : 'text-amber-700'}">
-                  ${lastQuizEvaluation.score} / 100
-                </span>
-              </div>
-              <p class="text-sm text-slate-700 mb-2">${escapeHtml(lastQuizEvaluation.encouragement)}</p>
-              <div class="p-3 rounded-xl bg-white/80 border border-slate-200/70 text-xs text-slate-700 mb-4">
-                <strong>哪裡可以講得更順：</strong>${escapeHtml(lastQuizEvaluation.how_to_sound_smoother)}
-              </div>
-              <div class="flex justify-end">
-                <button
-                  type="button"
-                  onclick="applyQuizUpdate()"
-                  class="px-5 py-2.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold shadow-sm cursor-pointer"
-                >
-                  更新進度並領取今日金句卡 →
-                </button>
-              </div>
-            </div>
-          `
-          }
-        </div>
-      `;
+      courseState.state_machine.turn_count_in_unit += 1;
+      await fetchLesson(unit, text);
     }
 
-    // ---------- 階段 5：UPDATE (狀態更新與每日朗讀金句卡) ----------
-    function applyQuizUpdate() {
-      const idx = courseState.curriculum_dag.findIndex((u) => u.unit_id === courseState.state_machine.current_unit_id);
-      const currentUnit = idx >= 0 ? courseState.curriculum_dag[idx] : courseState.curriculum_dag[0];
-
-      if (lastQuizEvaluation.passed) {
-        if (currentUnit) {
-          currentUnit.mastery_score = lastQuizEvaluation.score;
-          currentUnit.status = 'mastered';
-        }
-        const nextUnit = courseState.curriculum_dag[idx + 1];
-        if (nextUnit) {
-          nextUnit.status = 'in_progress';
-          courseState.state_machine.current_unit_id = nextUnit.unit_id;
-          courseState.state_machine.next_action = 'ready_for_next_unit';
-        } else {
-          courseState.state_machine.next_action = 'course_completed';
-        }
-      } else {
-        if (currentUnit) {
-          currentUnit.mastery_score = lastQuizEvaluation.score;
-        }
-        // 自動插入前置補救微單元
-        const remedial = lastQuizEvaluation.remedial_suggestion || {
-          title: '【補救】自然接話小暖身',
-          one_sentence_goal: '先放輕鬆，用最簡單的詞表達就好',
-        };
-        const remId = `remedial_${Date.now().toString().slice(-4)}`;
-        courseState.curriculum_dag.splice(Math.max(0, idx), 0, {
-          unit_id: remId,
-          title: remedial.title,
-          one_sentence_goal: remedial.one_sentence_goal,
-          prerequisites: [],
-          mastery_score: 0,
-          status: 'in_progress',
-          remedial_inserted: true,
-        });
-        courseState.state_machine.current_unit_id = remId;
-        courseState.state_machine.next_action = 'start_remedial_unit';
+    async function triggerQuiz() {
+      const unit = courseState.curriculum_dag.find(u => u.unit_id === courseState.state_machine.current_unit_id);
+      if (!unit) return;
+      courseState.state_machine.phase = 'QUIZ';
+      isLoading = true;
+      renderAll();
+      try {
+        const sys = `你是一位嚴格但親切的美式英文情境驗收官。
+請針對剛學的單元與金句，出一題「生活情境選擇題」（3 個英文選項，只有 1 個最道地自然）。
+題目說明與解析用繁體中文，選項用英文。
+嚴格回傳 JSON：
+{
+  "question_zh": "情境題目（中文說明）",
+  "other_person_en": "對方對你說的英文",
+  "options": [
+    { "en": "選項A英文", "is_correct": true, "feedback_zh": "為什麼這句最道地（繁體中文）" },
+    { "en": "選項B英文", "is_correct": false, "feedback_zh": "為什麼這句不太自然或太死板（繁體中文）" },
+    { "en": "選項C英文", "is_correct": false, "feedback_zh": "為什麼不適合（繁體中文）" }
+  ]
+}`;
+        const user = `單元：${unit.title}\n剛學的美式口語金句：${currentLesson?.natural_en || unit.preview_en}`;
+        currentQuiz = await callGemini(sys, user);
+        currentQuiz.selected = null;
+      } catch (e) {
+        showToast(e.message);
+      } finally {
+        isLoading = false;
+        renderAll();
       }
+    }
 
+    function answerQuiz(idx) {
+      if (!currentQuiz) return;
+      currentQuiz.selected = idx;
+      const opt = currentQuiz.options[idx];
+      const unit = courseState.curriculum_dag.find(u => u.unit_id === courseState.state_machine.current_unit_id);
+      if (opt.is_correct && unit) {
+        unit.mastery_score = 100;
+        unit.status = 'mastered';
+        courseState.learner_profile.consecutive_wrong = 0;
+        const nextUnit = courseState.curriculum_dag.find(u => u.status === 'locked');
+        if (nextUnit) nextUnit.status = 'in_progress';
+      } else {
+        courseState.learner_profile.consecutive_wrong += 1;
+      }
+      renderAll();
+    }
+
+    function goToPocketCards() {
       courseState.state_machine.phase = 'UPDATE';
       renderAll();
     }
 
-    function renderUpdateStage(card) {
-      const passed = lastQuizEvaluation ? lastQuizEvaluation.passed : true;
-      const phrasesHtml = courseState.pocket_phrases.length
-        ? courseState.pocket_phrases
-            .map((p) => {
-              const safe = escapeHtml(p.phrase).replace(/'/g, "\\'");
-              return `
-                <div class="p-4 rounded-2xl bg-gradient-to-br from-teal-50/70 to-emerald-50/40 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div>
-                    <div class="text-[11px] font-semibold text-teal-700 mb-0.5">${escapeHtml(p.unit_title)} · ${escapeHtml(p.tone || '自然口語')}</div>
-                    <div class="text-base font-bold text-slate-900">${escapeHtml(p.phrase)}</div>
-                  </div>
-                  <div class="flex items-center gap-1.5 shrink-0">
-                    <button type="button" onclick="speakText('${safe}', 0.8, this)" class="px-2.5 py-1.5 rounded-xl bg-white border border-teal-200 text-xs font-medium text-teal-800 hover:bg-teal-50 cursor-pointer">🐢 慢速</button>
-                    <button type="button" onclick="speakText('${safe}', 1.0, this)" class="px-2.5 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-medium hover:bg-teal-700 cursor-pointer">🔊 朗讀</button>
-                    <button type="button" onclick="copyTextToClipboard('${safe}')" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-600 hover:bg-slate-50 cursor-pointer">📋</button>
-                  </div>
-                </div>
-              `;
-            })
-            .join('')
-        : `<p class="text-sm text-slate-500">本次尚未收集到金句。</p>`;
-
-      card.innerHTML = `
-        <div class="animate-fade-up">
-          <div class="flex items-center justify-between gap-2 mb-3">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-              步驟 5 / 5 · 狀態更新與今日金句卡
-            </span>
-          </div>
-
-          <div class="p-4 rounded-2xl border mb-5 ${passed ? 'bg-emerald-50/60 border-emerald-200' : 'bg-amber-50/70 border-amber-200'}">
-            <h2 class="text-lg font-bold ${passed ? 'text-emerald-900' : 'text-amber-900'}">
-              ${passed ? '🎉 恭喜達標！已自動解鎖下一微單元' : '🛠️ 已為你自動插入「補救微單元」'}
-            </h2>
-            <p class="text-sm text-slate-700 mt-1">
-              ${
-                passed
-                  ? '你的右上角熟練度已更新！明天只要花 30 秒點開下面這幾句朗讀一次，很快就能脫口而出。'
-                  : '別擔心，狀態機已經在課綱中放好一塊更簡單的小墊腳石，隨時都能回來重新挑戰。'
-              }
-            </p>
-          </div>
-
-          <h3 class="text-sm font-bold text-slate-800 mb-3">✨ 今天必備口袋金句卡（點擊即可連續朗讀）</h3>
-          <div class="space-y-2.5 mb-6">
-            ${phrasesHtml}
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
-            <button
-              type="button"
-              onclick="backToCurriculum()"
-              class="px-4 py-2.5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold cursor-pointer"
-            >
-              回到微課綱繼續下一單元
-            </button>
-            <button
-              type="button"
-              onclick="resetApp()"
-              class="px-5 py-2.5 rounded-2xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-bold shadow-sm cursor-pointer"
-            >
-              換一個新生活場景練習
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    function backToCurriculum() {
-      courseState.state_machine.phase = 'CURRICULUM';
-      renderAll();
-    }
-
-    // =========================================================================
-    // 8. 全域渲染、API Key 設定與抽屜事件
-    // =========================================================================
+    // --- UI 渲染 ---
     function renderAll() {
-      renderHeaderAndSteps();
-      renderStage();
-      renderMonitorPanels();
+      const m = calcMastery();
+      document.getElementById('masteryBar').style.width = m + '%';
+      document.getElementById('masteryText').textContent = m + '%';
+
+      const phase = courseState.state_machine.phase;
+      document.getElementById('phaseBadge').textContent = phase;
+      const order = ['DIAGNOSE', 'CURRICULUM', 'TEACH', 'QUIZ', 'UPDATE'];
+      const curIdx = order.indexOf(phase);
+      order.forEach((p, i) => {
+        const el = document.getElementById('step-' + p);
+        if (!el) return;
+        el.className = 'px-3 py-1 rounded-full text-xs font-semibold transition ' +
+          (i === curIdx ? 'phase-active' : i < curIdx ? 'phase-done' : 'phase-pending');
+      });
+
+      document.getElementById('stateJsonView').textContent = JSON.stringify(courseState, null, 2);
+      document.getElementById('outputJsonView').textContent = JSON.stringify(lastOutput, null, 2);
+
+      const card = document.getElementById('stageCard');
+      if (isLoading) {
+        card.innerHTML = `
+          <div class="flex-1 flex flex-col items-center justify-center py-16 text-center">
+            <div class="w-10 h-10 border-4 border-teal-200 border-t-teal-700 rounded-full spin mb-4"></div>
+            <p class="text-sm font-semibold text-teal-800">Gemini 正在為你準備最道地的美式英文...</p>
+            <p class="text-xs text-slate-400 mt-1">正在即時產生 Structured Output JSON</p>
+          </div>`;
+        return;
+      }
+
+      if (phase === 'DIAGNOSE') renderDiagnose(card);
+      else if (phase === 'CURRICULUM') renderCurriculum(card);
+      else if (phase === 'TEACH') renderTeach(card);
+      else if (phase === 'QUIZ') renderQuiz(card);
+      else renderUpdate(card);
     }
 
-    function resetApp() {
-      courseState = createInitialState();
-      teachHistory = [];
-      currentQuiz = null;
-      lastQuizEvaluation = null;
-      latestLlmOutput = {
-        status: 'ready',
-        model: 'gemini-3-flash-preview',
-        note: '已重置狀態機，請選擇新的生活場景開始體驗。',
-      };
-      renderAll();
-      showToast('已重置所有進度與狀態');
+    function renderDiagnose(card) {
+      card.innerHTML = `
+        <div class="fade-in space-y-5">
+          <div>
+            <span class="inline-block text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full mb-2">步驟 1：零壓力開口診斷</span>
+            <h2 class="text-xl font-bold text-slate-900">今天想練哪一個「英文生活場景」？</h2>
+            <p class="text-xs text-slate-500 mt-1">用中文選就好，Gemini 會幫你拆成每次只記 1 句的美式口語。</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            ${SCENARIO_PRESETS.map(p => `
+              <button onclick="document.getElementById('scenarioInput').value='${p.text}'; courseState.scenario='${p.text}';"
+                class="px-3 py-1.5 rounded-full text-xs font-medium bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 transition">
+                ${p.label}
+              </button>`).join('')}
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">或自行輸入想練習的英文場景：</label>
+            <input id="scenarioInput" type="text" value="${courseState.scenario}"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+
+          <div>
+            <p class="text-xs font-semibold text-slate-700 mb-2">是什麼讓你平常比較「不敢開口講英文」？</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${ANXIETY_OPTIONS.map(o => {
+                const active = courseState.learner_profile.anxiety_reason === o.title;
+                return `
+                  <button onclick="courseState.learner_profile.anxiety_reason='${o.title}'; renderAll();"
+                    class="text-left p-3 rounded-xl border-2 transition ${active ? 'border-amber-400 bg-amber-50/70' : 'border-slate-100 bg-slate-50 hover:border-teal-200'}">
+                    <div class="text-xs font-bold text-slate-900">${o.title}</div>
+                    <div class="text-[11px] text-slate-500 mt-1 leading-relaxed">${o.desc}</div>
+                  </button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-end">
+            <button onclick="generateCurriculum()"
+              class="px-6 py-3 rounded-full bg-teal-700 hover:bg-teal-800 text-white text-sm font-bold shadow-sm transition">
+              開始生成專屬英文微課綱 →
+            </button>
+          </div>
+        </div>`;
     }
 
-    // 綁定頂部按鈕事件
-    document.getElementById('btn-reset').addEventListener('click', resetApp);
+    function renderCurriculum(card) {
+      card.innerHTML = `
+        <div class="fade-in space-y-4">
+          <div>
+            <span class="inline-block text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full mb-2">步驟 2：動態英文微課綱</span>
+            <h2 class="text-xl font-bold text-slate-900">為你量身打造的 4 個「1 句就能開口」單元</h2>
+            <p class="text-xs text-slate-500 mt-1">${lastOutput.welcome_note || '一次只要學好一句，不用背完整本單字書。'}</p>
+          </div>
 
-    const apiModal = document.getElementById('api-modal');
-    document.getElementById('btn-api-settings').addEventListener('click', () => {
-      document.getElementById('input-api-key').value = customApiKey;
-      apiModal.classList.remove('hidden');
-      apiModal.classList.add('flex');
-    });
-    document.getElementById('btn-close-api-modal').addEventListener('click', () => {
-      apiModal.classList.add('hidden');
-      apiModal.classList.remove('flex');
-    });
-    document.getElementById('btn-save-api-key').addEventListener('click', () => {
-      customApiKey = document.getElementById('input-api-key').value.trim();
-      document.getElementById('api-status-label').textContent = customApiKey ? '自訂 Key' : 'Gemini 就緒';
-      apiModal.classList.add('hidden');
-      apiModal.classList.remove('flex');
-      showToast(customApiKey ? '已套用自訂 Gemini API Key' : '已切換為環境內建 API');
-    });
-    document.getElementById('btn-clear-api-key').addEventListener('click', () => {
-      customApiKey = '';
-      document.getElementById('input-api-key').value = '';
-      document.getElementById('api-status-label').textContent = 'Gemini 就緒';
-      apiModal.classList.add('hidden');
-      apiModal.classList.remove('flex');
-      showToast('已清除，使用環境內建 API');
-    });
+          <div class="space-y-3">
+            ${courseState.curriculum_dag.map((u, idx) => `
+              <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-bold px-2 py-0.5 rounded bg-teal-100 text-teal-800">U${idx + 1}</span>
+                    <h3 class="text-sm font-bold text-slate-900">${u.title}</h3>
+                    ${u.status === 'mastered' ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✓ 已掌握</span>' : ''}
+                  </div>
+                  <p class="text-xs text-slate-600 mt-1">${u.goal}</p>
+                  <p class="text-xs font-mono text-teal-700 mt-1">“${u.preview_en}”</p>
+                </div>
+                <button onclick="startUnit('${u.unit_id}')"
+                  class="shrink-0 px-4 py-2 rounded-full text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white transition">
+                  進入練習 →
+                </button>
+              </div>`).join('')}
+          </div>
 
-    // 手機版抽屜
-    const mobileDrawer = document.getElementById('mobile-drawer');
-    document.getElementById('btn-open-drawer').addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
-    document.getElementById('btn-close-drawer').addEventListener('click', () => mobileDrawer.classList.add('hidden'));
-    document.getElementById('drawer-backdrop').addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+          <div class="pt-2 flex justify-between">
+            <button onclick="courseState.state_machine.phase='DIAGNOSE'; renderAll();" class="text-xs text-slate-500 hover:text-slate-700">← 重選場景</button>
+            <button onclick="goToPocketCards()" class="text-xs font-semibold text-amber-700 hover:underline">查看已收集的英文金句卡 (${courseState.pocket_cards.length})</button>
+          </div>
+        </div>`;
+    }
 
-    // 初始化
-    renderAll();
+    function renderTeach(card) {
+      const l = currentLesson || {};
+      const safeEn = (l.natural_en || '').replace(/'/g, "\\'");
+      card.innerHTML = `
+        <div class="fade-in space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full">步驟 3：美式英文口語引導</span>
+            <button onclick="courseState.state_machine.phase='CURRICULUM'; renderAll();" class="text-xs text-slate-400 hover:text-slate-600">回微課綱</button>
+          </div>
+
+          <p class="text-sm text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-100">${l.coach_intro || ''}</p>
+
+          <!-- 課本 vs 美式口語 -->
+          <div class="grid grid-cols-1 gap-3">
+            <div class="p-3.5 rounded-xl bg-slate-100/80 border border-slate-200">
+              <div class="text-[11px] font-bold text-slate-500 mb-1">課本死板寫法（少用）</div>
+              <div class="text-sm text-slate-500 line-through">${l.textbook_en || ''}</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-teal-700 to-teal-800 text-white shadow-sm">
+              <div class="text-[11px] font-bold text-teal-200 mb-1">🇺🇸 天天朗朗上口美式英文</div>
+              <div class="text-lg sm:text-xl font-bold tracking-wide leading-snug mb-1.5">${l.natural_en || ''}</div>
+              <div class="text-xs text-teal-100 mb-1">白話意思：${l.zh_meaning || ''}</div>
+              <div class="text-xs text-amber-200 mb-3">連音/節奏提示：${l.pronunciation_tip || ''}</div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="speakEnglish('${safeEn}', 0.8)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 transition">🐢 0.8x 慢速跟讀</button>
+                <button onclick="speakEnglish('${safeEn}', 1.0)" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-amber-400 text-slate-900 hover:bg-amber-300 transition">🔊 1.0x 自然朗讀</button>
+                <button onclick="copyText('${safeEn}')" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-white/15 hover:bg-white/25 transition">📋 複製</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+            <strong>情境演練：</strong>${l.situation_prompt || ''}
+          </div>
+
+          <!-- 免打字快捷回覆 -->
+          <div class="space-y-2">
+            <div class="text-xs font-semibold text-slate-500">免打字，點一下就能互動：</div>
+            <div class="flex flex-wrap gap-2">
+              ${(l.quick_replies || ['再教我一句變體', '可以直接進測驗嗎？']).map(q => `
+                <button onclick="replyInTeach('${q.replace(/'/g, "\\'")}')"
+                  class="px-3.5 py-2 rounded-full text-xs font-medium bg-white border border-teal-200 text-teal-800 hover:bg-teal-50 transition">
+                  ${q}
+                </button>`).join('')}
+            </div>
+          </div>
+
+          <div class="pt-2 flex justify-end">
+            <button onclick="triggerQuiz()" class="px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+              準備好了，來一題情境驗收 →
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function renderQuiz(card) {
+      if (!currentQuiz) return;
+      const done = currentQuiz.selected !== null;
+      const picked = done ? currentQuiz.options[currentQuiz.selected] : null;
+      card.innerHTML = `
+        <div class="fade-in space-y-4">
+          <span class="inline-block text-xs font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full">步驟 4：英文情境驗收</span>
+          <h2 class="text-lg font-bold text-slate-900">${currentQuiz.question_zh}</h2>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
+            <span class="text-sm font-semibold text-slate-800">“${currentQuiz.other_person_en}”</span>
+            <button onclick="speakEnglish('${(currentQuiz.other_person_en || '').replace(/'/g, "\\'")}', 0.95)"
+              class="shrink-0 px-2.5 py-1 rounded-full text-xs bg-teal-100 text-teal-800 font-semibold">🔊 聽對方說</button>
+          </div>
+
+          <div class="space-y-2.5">
+            ${currentQuiz.options.map((o, idx) => {
+              let style = 'border-slate-200 bg-white hover:border-teal-400';
+              if (done) {
+                if (o.is_correct) style = 'border-emerald-500 bg-emerald-50';
+                else if (idx === currentQuiz.selected) style = 'border-rose-400 bg-rose-50';
+                else style = 'border-slate-100 bg-slate-50 opacity-60';
+              }
+              return `
+                <button ${done ? 'disabled' : `onclick="answerQuiz(${idx})"`}
+                  class="w-full text-left p-3.5 rounded-xl border-2 transition ${style}">
+                  <div class="text-sm font-bold text-slate-900">${o.en}</div>
+                  ${done ? `<div class="text-xs mt-1 text-slate-600">${o.feedback_zh}</div>` : ''}
+                </button>`;
+            }).join('')}
+          </div>
+
+          ${done ? `
+            <div class="pt-2 flex flex-wrap justify-between gap-2">
+              <div class="text-sm font-bold ${picked.is_correct ? 'text-emerald-700' : 'text-rose-700'}">
+                ${picked.is_correct ? '🎉 太棒了！超道地，這個單元已達標！' : '💪 差一點點，可以回頭多聽一次朗讀喔！'}
+              </div>
+              <div class="flex gap-2">
+                <button onclick="courseState.state_machine.phase='CURRICULUM'; renderAll();" class="px-4 py-2 rounded-full text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700">回微課綱學下一句</button>
+                <button onclick="goToPocketCards()" class="px-4 py-2 rounded-full text-xs font-bold bg-teal-700 hover:bg-teal-800 text-white">打開英文金句口袋卡 →</button>
+              </div>
+            </div>` : ''}
+        </div>`;
+    }
+
+    function renderUpdate(card) {
+      card.innerHTML = `
+        <div class="fade-in space-y-4">
+          <div>
+            <span class="inline-block text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full mb-2">步驟 5：英文金句口袋卡</span>
+            <h2 class="text-xl font-bold text-slate-900">你今天收進口袋的美式英文</h2>
+            <p class="text-xs text-slate-500 mt-1">隨時點開按慢速跟著唸兩遍，慢慢就變成反射動作。</p>
+          </div>
+
+          ${courseState.pocket_cards.length ? `
+            <div class="space-y-3">
+              ${courseState.pocket_cards.map(c => {
+                const safeEn = c.en.replace(/'/g, "\\'");
+                return `
+                  <div class="p-4 rounded-xl border border-teal-100 bg-teal-50/40">
+                    <div class="text-[11px] font-bold text-teal-700 mb-1">${c.unit_title}</div>
+                    <div class="text-base font-bold text-slate-900 mb-1">${c.en}</div>
+                    <div class="text-xs text-slate-600 mb-2">${c.zh}｜提示：${c.tip}</div>
+                    <div class="flex gap-2">
+                      <button onclick="speakEnglish('${safeEn}', 0.8)" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-teal-200 text-teal-800">🐢 0.8x</button>
+                      <button onclick="speakEnglish('${safeEn}', 1.0)" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-teal-700 text-white">🔊 1.0x</button>
+                      <button onclick="copyText('${safeEn}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-white border border-slate-200 text-slate-700">📋 複製</button>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>` : `<div class="p-6 text-center text-xs text-slate-400 bg-slate-50 rounded-xl">目前還沒有收集到金句，先回微課綱開始練習吧！</div>`}
+
+          <div class="pt-2 flex justify-between">
+            <button onclick="courseState.state_machine.phase='CURRICULUM'; renderAll();" class="px-4 py-2 rounded-full text-xs font-bold bg-slate-100 text-slate-700">← 繼續學下一句</button>
+            <button onclick="resetApp()" class="px-4 py-2 rounded-full text-xs font-bold bg-amber-500 text-white">換新場景練習</button>
+          </div>
+        </div>`;
+    }
   </script>
 </body>
 </html>
